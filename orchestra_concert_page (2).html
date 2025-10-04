@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도성꿈아오케스트라 공개수업</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(to bottom, #fff5f0 0%, #ffe8dd 100%);
+            color: #333;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .autumn-leaves {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff6347;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            opacity: 0.6;
+            animation: fall 15s linear infinite;
+        }
+
+        .leaf:nth-child(2n) { background: #ff8c42; animation-delay: -5s; left: 20%; }
+        .leaf:nth-child(3n) { background: #ffa07a; animation-delay: -10s; left: 40%; width: 30px; height: 30px; }
+        .leaf:nth-child(4n) { background: #cd5c5c; animation-delay: -2s; left: 60%; }
+        .leaf:nth-child(5n) { background: #ff7f50; animation-delay: -8s; left: 80%; width: 35px; height: 35px; }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .event-info {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .event-info p {
+            font-size: 1.3rem;
+            margin: 0.8rem 0;
+            font-weight: 500;
+        }
+
+        .free-admission {
+            background: rgba(255,255,255,0.25);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #c44569;
+            font-weight: 700;
+        }
+
+        .conductor-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .conductor-photo {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .conductor-info h3 {
+            font-size: 2rem;
+            color: #c44569;
+            margin-bottom: 1.5rem;
+        }
+
+        .conductor-info p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .program-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .program-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .program-item {
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8dd 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .program-item h4 {
+            font-size: 1.3rem;
+            color: #c44569;
+            margin-bottom: 0.5rem;
+        }
+
+        .program-item p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .special-guest {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            margin: 4rem auto;
+        }
+
+        .special-guest h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .special-guest-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .special-guest img {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .special-program {
+            text-align: left;
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+        }
+
+        .special-program h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .special-program ul {
+            list-style: none;
+        }
+
+        .special-program li {
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .special-program li:last-child {
+            border-bottom: none;
+        }
+
+        .orchestra-members {
+            margin-top: 4rem;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            background: white;
+            padding: 2rem;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            background: #f5f5f5;
+        }
+
+        .slide-info {
+            text-align: center;
+        }
+
+        .slide-info h3 {
+            font-size: 2rem;
+            color: #c44569;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-info p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #c44569;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #ff6b6b;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .conductor-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .conductor-photo {
+                width: 250px;
+                height: 330px;
+            }
+            .special-guest-content {
+                flex-direction: column;
+            }
+            .special-guest img {
+                width: 100%;
+            }
+            .slide img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="autumn-leaves">
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+        </div>
+        <div class="hero-content">
+            <p class="subtitle">지역주민과 함께 하는 미니 콘서트</p>
+            <h1 class="main-title">도성꿈아오케스트라<br>공개수업</h1>
+            <div class="event-info">
+                <p>📅 2025년 10월 23일 (목) 오후 3시</p>
+                <p>📍 서울도성초등학교 강당</p>
+                <div class="free-admission">입장료 무료 · 사전신청 불필요</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">지휘자 소개</h2>
+        <div class="conductor-section">
+            <img src="https://i.imgur.com/i0VGRmt.png" alt="지휘자 이용진" class="conductor-photo">
+            <div class="conductor-info">
+                <h3>지휘자 이용진</h3>
+                <p>도성꿈아오케스트라를 이끌고 있는 이용진 지휘자는 음악을 통해 아이들의 꿈과 재능을 키워주고 있습니다. 그의 열정적인 지도 아래 학생들은 클래식부터 현대음악까지 다양한 레퍼토리를 소화하며 성장하고 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">공연 프로그램</h2>
+        <div class="program-section">
+            <div class="program-list">
+                <div class="program-item">
+                    <h4>Unter Donner und Blitz, Op. 324</h4>
+                    <p>천둥과 번개 폴카</p>
+                </div>
+                <div class="program-item">
+                    <h4>Harry Potter Medley</h4>
+                    <p>해리 포터 메들리</p>
+                </div>
+                <div class="program-item">
+                    <h4>The Planets, Op. 32 - IV. Jupiter, the Bringer of Jollity</h4>
+                    <p>행성 모음곡 중 4번 "주피터, 기쁨을 주는 자"</p>
+                </div>
+                <div class="program-item">
+                    <h4>Beauty and the Beast Medley</h4>
+                    <p>디즈니 미녀와 야수 메들리</p>
+                </div>
+                <div class="program-item">
+                    <h4>Dungeon & Fighter - Black Ocean</h4>
+                    <p>던전앤파이터 OST "블랙 오션"</p>
+                </div>
+                <div class="program-item">
+                    <h4>케이팝 대문헌즈 - Golden</h4>
+                    <p>*미취학아동 관람가능*</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="special-guest">
+            <h2>특별출연 라온브라스앙상블</h2>
+            <div class="special-guest-content">
+                <img src="https://i.imgur.com/yYkNdLo.jpeg" alt="라온브라스앙상블">
+                <div class="special-program">
+                    <h3>Program</h3>
+                    <ul>
+                        <li>도레미 송</li>
+                        <li>애니메이션 메들리</li>
+                        <li>아벤저스</li>
+                        <li>문어의 꿈</li>
+                        <li>한국을 빛낸 100명의 위인들</li>
+                        <li>겨울왕국</li>
+                    </ul>
+                    <p style="margin-top: 1.5rem; font-style: italic;">
+                        차로다시 · 마림바 유용열<br>
+                        카로멜 서곡 · 캐러비안의 해적<br>
+                        문어의 꿈 · 겨울왕국
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section orchestra-members">
+        <h2 class="section-title">오케스트라 단원 소개</h2>
+        <div class="slider-container">
+            <div class="slides" id="slides"></div>
+        </div>
+        <div class="slider-nav">
+            <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+            <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        </div>
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <script>
+        const members = [
+            { name: '1바이올린', teacher: '이수연', url: 'https://i.imgur.com/QhYDhda.jpeg' },
+            { name: '2바이올린', teacher: '전윤화', url: 'https://i.imgur.com/dOvWncs.jpeg' },
+            { name: '3바이올린', teacher: '정혜인', url: 'https://i.imgur.com/6XX4oEf.jpeg' },
+            { name: '첼로', teacher: '송윤지', url: 'https://i.imgur.com/kC6ZOUl.jpeg' },
+            { name: '더블베이스', teacher: '이다겸', url: 'https://i.imgur.com/CqACZXY.jpeg' },
+            { name: '플루트&오보에', teacher: '조 한', url: 'https://i.imgur.com/mCwK20p.jpeg' },
+            { name: '클라리넷', teacher: '김대건', url: 'https://i.imgur.com/xYK62Kr.jpeg' },
+            { name: '색소폰', teacher: '김대선', url: 'https://i.imgur.com/9lnJHJm.jpeg' },
+            { name: '호른', teacher: '신동복', url: 'https://i.imgur.com/fzxGdIQ.jpeg' },
+            { name: '트럼펫', teacher: '김현수', url: 'https://i.imgur.com/vVIMlcl.jpeg' },
+            { name: '트롬본', teacher: '정재훈', url: 'https://i.imgur.com/bpX1ark.jpeg' },
+            { name: '타악기&피아노', teacher: '이보람', url: 'https://i.imgur.com/9j3XL9j.jpeg' }
+        ];
+
+        let currentSlide = 0;
+
+        function initSlider() {
+            const slidesContainer = document.getElementById('slides');
+            const dotsContainer = document.getElementById('dots');
+
+            members.forEach((member, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.innerHTML = `
+                    <img src="${member.url}" alt="${member.name}">
+                    <div class="slide-info">
+                        <h3>${member.name}</h3>
+                        <p>지도강사 ${member.teacher}</p>
+                    </div>
+                `;
+                slidesContainer.appendChild(slide);
+
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (index === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(index);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateSlider() {
+            const slidesContainer = document.getElementById('slides');
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.className = 'dot' + (index === currentSlide ? ' active' : '');
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % members.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + members.length) % members.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        initSlider();
+    </script>
+</body>
+</html>
